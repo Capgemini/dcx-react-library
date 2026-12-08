@@ -512,9 +512,10 @@ export const Autocomplete = ({
       // checks to see if the element comming into focus is the specific input element
       focusingOnInput = event.relatedTarget.id === id;
       // checks to see if the element comming into focus is an option
-      focusingOnOptions = Object.keys(resultRef.current)
-        .map((value: string) => resultRef.current[parseInt(value, 10)])
-        .includes(event.relatedTarget as HTMLLIElement);
+      // resultRef.current is null until the options list has been rendered
+      focusingOnOptions = Object.values(resultRef.current ?? {}).includes(
+        event.relatedTarget as HTMLLIElement
+      );
     }
     if (!(focusingOnInput || focusingOnOptions)) {
       setShowOptions(false);

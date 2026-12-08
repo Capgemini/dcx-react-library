@@ -1316,6 +1316,28 @@ describe('Autocomplete', () => {
     expect(options).not.toBeInTheDocument();
   });
 
+  it('should not throw when blurring to another element before options have rendered', () => {
+    render(
+      <>
+        <Autocomplete options={['Papaya', 'Peach']} id="fruitTest" />
+        <button>other</button>
+      </>
+    );
+
+    const inputElm = screen.getByRole('combobox');
+    const button = screen.getByRole('button', { name: 'other' });
+    act(() => {
+      inputElm.focus();
+    });
+
+    expect(() => {
+      act(() => {
+        fireEvent.blur(inputElm, { relatedTarget: button });
+      });
+    }).not.toThrow();
+    expect(screen.queryAllByRole('option').length).toBe(0);
+  });
+
   it('should not close the options if the user clicks inside the input', async () => {
     const user = userEvent.setup();
     const { container } = render(
